@@ -138,8 +138,8 @@ void setup() {
 void loop() {
   //=========
   // put your main code here, to run repeatedly:
-  char cIn = 0;
-  char cIn2 = 0;
+  uint8_t cIn = 0;
+  uint8_t cIn2 = 0;
   int  nn = 0;
 
   cIn = Serial.read(); // Lecture d'un caractère disponible sur le port série
@@ -165,6 +165,7 @@ void loop() {
   // Traitement des caractères UTF-8
   if (cIn == 0xc2) {
     // == UTF8 en deux octets
+    while (!Serial.available()) delay(1);
     cIn = Serial.read(); // Lecture du 2eme octet
     Serial.print(" ");
     Serial.print(cIn, HEX);  // 2e octet du code UTF-8 du caractère
@@ -180,6 +181,7 @@ void loop() {
       // ¬2abcde¬msuitez¬h     après le lancement, placer le curseur dans un traitement de textes
       // ¬2¬qça alors¬q étrange ça alors !
       // ¬2¬qç¬qa alors avec des retours arrières !¬y¬y¬y¬y¬y¬y¬y¬y¬y¬y¬y en
+      while (!Serial.available()) delay(1);
       cIn = Serial.read(); // Lecture de l'octet suivant
       Serial.print(" ");
       Serial.print(cIn, HEX); // Commande spéciale.
@@ -238,13 +240,14 @@ void loop() {
       Keyboard.pressRaw(cIn2); // Touche muette qui donnera l'accent au caractère
       Keyboard.releaseAll();
       cIn2 = KeyboardLayout_fr_CH_utf8_c2[nn+1]; // Caractère qui sera accentué
-      if (cIn > 1) Keyboard.press(cIn2);
+      if (cIn2 > 1) Keyboard.press(cIn2);
       Keyboard.releaseAll();
       return;
       }
     } // if (cIn == 0xc2)
-  if (cIn == 0xc3) {
+  else if (cIn == 0xc3) {
     // == UTF8 en deux octets
+    while (!Serial.available()) delay(1);
     cIn = Serial.read(); // Lecture du 2eme octet
     Serial.print(" ");
     Serial.print(cIn, HEX);  // 2e octet du code UTF-8 du caractère
@@ -274,11 +277,12 @@ void loop() {
         return;
         }
     } // if (cIn == 0xc3)
-  if (cIn == 0xc5) {
+  else if (cIn == 0xc5) {
     // == UTF8 en deux octets
     // Juste pour traiter les deux caractères :
     // Œ  obtenu par ALT_GR + Shift + O
     // œ  obtenu par ALT_GR + o
+    while (!Serial.available()) delay(1);
     cIn = Serial.read(); // Lecture du 2eme octet
     Serial.print(" ");
     Serial.print(cIn, HEX);  // 2e octet du code UTF-8 du caractère
@@ -354,5 +358,5 @@ void loop() {
       }
     } // if (cIn == 0xc3)
 */
-  if ( (cIn >= 32) && (cIn < 255) ) Keyboard.print(cIn);
+  if ( (cIn >= 32) && (cIn < 128) ) Keyboard.print((char)cIn);
   } // loop
