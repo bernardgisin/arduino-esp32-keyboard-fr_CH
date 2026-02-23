@@ -52,7 +52,7 @@ const uint8_t KeyboardLayout_fr_CH[128] PROGMEM = {
    0x2c,           // ' '  0x20 == 32
    0x30 | SHIFT,   // !
    0x1f | SHIFT,   // "
-   0x20 | ALT_GR,  // #
+   0x20 | SHIFT,   // #
    0x31,           // $
    0x22 | SHIFT,   // %
    0x23 | SHIFT,   // &
@@ -111,7 +111,7 @@ const uint8_t KeyboardLayout_fr_CH[128] PROGMEM = {
    0x2f | ALT_GR,  // [
    0x32 | ALT_GR,  // \  bslash
    0x30 | ALT_GR,  // ]
-   0x2e,           // ^  circumflex dead key
+   0x2e | SHIFT,   // ^
    0x38 | SHIFT,   // _
    0x2e | SHIFT,   // `  accent grave like è
    0x04,           // a   0x61 == 97
@@ -181,7 +181,7 @@ const uint8_t KeyboardLayout_fr_CH_utf8_c3[2*64] PROGMEM = {
   0x2e          ,'A'          ,  // Â circonflex
   0x2e | ALT_GR ,'A'          ,  // Ã tilde
   0x30          ,'A'          ,  // Ä trëma
-  0x2f | ALT_GR | SHIFT ,'A'   ,  // Å rond, via dead key ring (AltGr+Shift+è) then A
+  ALT_GR | SHIFT ,'A'          ,  // Å rond, accessible sur un clavier suisse romand, aussi avec Ctrl+Shift+U 00c5  => Å
   ALT_GR | SHIFT ,'A'         ,  // Æ
   0x00          ,'4'          ,  // Ç, non accessible sur un clavier suisse romand, sauf avec  Caps-Lock + ç
   0x2e | SHIFT  ,'E'          ,  // È grave
@@ -213,7 +213,7 @@ const uint8_t KeyboardLayout_fr_CH_utf8_c3[2*64] PROGMEM = {
   0x2e          ,'a'          ,  // â circonflex
   0x2e | ALT_GR ,'a'          ,  // ã tilde
   0x30          ,'a'          ,  // ä trëma
-  0x2f | ALT_GR | SHIFT ,'a'   ,  // å rond, via dead key ring (AltGr+Shift+è) then a
+  ALT_GR | SHIFT ,'a'          ,  // å rond, accessible sur un clavier suisse romand, aussi avec Ctrl+Shift+U 00c5  => Å
   ALT_GR        ,'a'          ,  // æ
   SHIFT         ,'4'          ,  // ç
   0x2e | SHIFT  ,'e'          ,  // è grave
